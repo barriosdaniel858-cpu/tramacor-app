@@ -301,7 +301,7 @@ function getSessionId() {
       let replyText = rawText;
       try {
         const data = JSON.parse(rawText);
-        replyText = data.output || data.response || data.text || data.message || JSON.stringify(data, null, 2);
+        replyText = data.reply || data.output || data.response || data.text || data.message || JSON.stringify(data, null, 2);
       } catch (e) {
         // Si n8n responde texto plano, se deja tal cual
       }
