@@ -270,7 +270,7 @@ saveHistory(replyText);
 
 if ("speechSynthesis" in window) {
   window.speechSynthesis.cancel();
-  const voz = new SpeechSynthesisUtterance(replyText);
+  const voz = new SpeechSynthesisUtterance(cleanForSpeech(replyText));
   voz.lang = "es-VE";
   voz.rate = 1;
   window.speechSynthesis.speak(voz);
