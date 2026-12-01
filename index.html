@@ -318,5 +318,14 @@ document.querySelectorAll(".nav button").forEach(button=>button.addEventListener
 loadHistory();
 getSessionId();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("TRAMACOR: servicio preparado"))
+      .catch(error => console.error("Error SW:", error));
+  });
+}
+  </script>
 </body>
 </html>
