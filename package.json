@@ -1,0 +1,15 @@
+{
+  "name": "tramacor-jarvis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRAMACOR JARVIS - Asistente inteligente",
+  "scripts": {
+    "build": "echo Build preparado"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
