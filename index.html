@@ -1,352 +1,285 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#090d16" />
-<title>TRAMACOR — Consola Digital</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060b16">
+<title>TRAMACOR — JARVIS Command Center</title>
 <style>
-:root {
---bg: #090d16;
---card: #111827;
---card-2: #172033;
---accent: #38bdf8;
---accent-2: #22c55e;
---text: #f8fafc;
---muted: #94a3b8;
---border: rgba(148, 163, 184, 0.16);
+:root{
+  --bg:#060b16;--panel:#0d1628;--panel2:#101d33;--line:rgba(120,177,225,.16);
+  --cyan:#42d9ff;--blue:#478bff;--green:#45e0b1;--text:#eaf5ff;--muted:#8ba4bf;
+  --shadow:0 18px 60px rgba(0,0,0,.35)
 }
-* { box-sizing: border-box; }
-body {
-margin: 0;
-font-family: system-ui, -apple-system, sans-serif;
-background: var(--bg);
-color: var(--text);
-padding: 16px;
-max-width: 680px;
-margin-inline: auto;
-}
-.header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 14px 16px;
-margin-bottom: 14px;
-}
-.brand { font-weight: 800; letter-spacing: 0.5px; font-size: 1.05rem; }
-.sub { font-size: 0.78rem; color: var(--muted); }
-.badge {
-background: rgba(34, 197, 94, 0.15);
-color: #4ade80;
-border: 1px solid rgba(34, 197, 94, 0.35);
-padding: 4px 10px;
-border-radius: 999px;
-font-size: 0.75rem;
-font-weight: 600;
-}
-.chips {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 8px;
-margin-bottom: 14px;
-}
-.chip {
-background: var(--card-2);
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 10px 12px;
-font-size: 0.85rem;
-font-weight: 600;
-text-align: left;
-cursor: pointer;
-}
-.chip:active { transform: scale(0.99); border-color: var(--accent); }
-.composer {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 14px;
-margin-bottom: 16px;
-}
-textarea {
-width: 100%;
-min-height: 84px;
-background: var(--bg);
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 10px 12px;
-font-size: 0.95rem;
-resize: vertical;
-margin-bottom: 10px;
-}
-.actions {
-display: flex;
-gap: 8px;
-flex-wrap: wrap;
-}
-button.primary {
-flex: 1;
-background: var(--accent);
-color: #041019;
-border: none;
-border-radius: 12px;
-padding: 12px 16px;
-font-weight: 800;
-font-size: 0.92rem;
-cursor: pointer;
-}
-button.secondary {
-background: var(--card-2);
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 12px 14px;
-font-weight: 600;
-font-size: 0.88rem;
-cursor: pointer;
-}
-.status {
-font-size: 0.82rem;
-color: var(--muted);
-margin-top: 8px;
-min-height: 18px;
-}
-.cards { display: flex; flex-direction: column; gap: 12px; }
-.card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 14px 16px;
-}
-.card-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 8px;
-font-size: 0.78rem;
-color: var(--accent);
-font-weight: 700;
-}
-.card-body {
-white-space: pre-wrap;
-line-height: 1.45;
-font-size: 0.92rem;
-}
-.copy-btn {
-margin-top: 10px;
-background: var(--card-2);
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 8px;
-padding: 6px 10px;
-font-size: 0.78rem;
-cursor: pointer;
-}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102747 0%,#081225 38%,var(--bg) 75%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;min-height:100vh}
+.sidebar,.panel,.topbar{background:linear-gradient(160deg,rgba(16,30,52,.94),rgba(8,16,31,.94));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.sidebar{border-radius:24px;padding:22px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 7px 16px;border-bottom:1px solid var(--line)}
+.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#174c78,#10243f);border:1px solid #3b9ed0;color:var(--cyan);font-weight:900;box-shadow:0 0 25px #1686bd33}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:1.6px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:2px;color:#6986a5;padding:0 10px 8px}
+.nav{display:grid;gap:7px}
+.nav button{border:1px solid transparent;background:transparent;color:#a9bfd5;text-align:left;padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:13px}
+.nav button:hover,.nav button.active{background:linear-gradient(90deg,#123251aa,#10223b66);border-color:#2876a455;color:#e9faff}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:11px;line-height:1.6}
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.topbar{border-radius:18px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-size:10px;letter-spacing:2.2px;color:var(--cyan);font-weight:800}.welcome{font-size:18px;font-weight:750;margin-top:4px}
+.status-pill{display:flex;align-items:center;gap:9px;border:1px solid #35d8a344;background:#0c382d66;color:#8af2ce;border-radius:99px;padding:8px 13px;font-size:11px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero{display:grid;grid-template-columns:minmax(280px,.88fr) minmax(0,1.12fr);gap:18px}
+.panel{border-radius:22px;padding:22px;min-width:0}
+.core-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:390px;position:relative;overflow:hidden}
+.core-panel:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#1674a51a,transparent 68%);pointer-events:none}
+.core-caption{font-size:10px;letter-spacing:2.5px;color:#8daac5;z-index:1}
+.core{width:230px;height:230px;margin:24px auto;position:relative;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px solid #39c9ff55;inset:0;animation:spin 18s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;border-radius:50%;border:1px solid #4e9dff44;inset:15px}
+.ring:after{inset:32px;border-style:dashed;border-color:#4ce3e088;animation:spin 12s linear infinite reverse}
+.core-glow{position:absolute;width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#b9f8ff 0%,#42d9ff 12%,#1472bd 43%,#092b54 70%,transparent 72%);filter:drop-shadow(0 0 22px #29bfff) drop-shadow(0 0 55px #167aff88);animation:pulse 3.4s ease-in-out infinite}
+.core-glow:after{content:"";position:absolute;inset:19px;border-radius:50%;border:1px solid #d8fbff99;box-shadow:inset 0 0 22px #6beaff66}
+.orbit{position:absolute;width:260px;height:92px;border:1px solid #53d8ff77;border-radius:50%;transform:rotate(-28deg)}
+.orbit.two{transform:rotate(58deg);width:245px;height:80px;border-color:#438eff66}
+.core-state{z-index:2;font-size:10px;letter-spacing:2px;color:#e6fbff;text-shadow:0 0 12px #31cfff}
+.core-footer{text-align:center;z-index:1}.core-title{font-size:19px;font-weight:800;letter-spacing:2px}.core-sub{font-size:11px;color:var(--muted);margin-top:6px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(.96);opacity:.88}50%{transform:scale(1.06);opacity:1}}
+.assistant-panel{display:flex;flex-direction:column;gap:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-title{font-size:14px;font-weight:800}.section-note{font-size:10px;color:var(--muted)}
+.chat-window{min-height:220px;max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px}
+.message{max-width:94%;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.system{align-self:flex-start;background:#10243b;border:1px solid #2a689144;color:#d6ebff}
+.message.user{align-self:flex-end;background:#123b55;border:1px solid #39bce955;color:#edfbff}
+.composer{border:1px solid #2c5273;background:#071426;border-radius:16px;padding:12px}
+textarea{width:100%;min-height:72px;max-height:180px;resize:vertical;background:transparent;border:0;outline:0;color:var(--text);font-size:13px;line-height:1.5}
+textarea::placeholder{color:#6e89a5}
+.composer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:#14263d;color:#dceeff;font-size:12px;font-weight:750}
+.btn:hover{border-color:#46c8f4;color:white}
+.btn.primary{background:linear-gradient(100deg,#39c8ed,#438cff);border:0;color:#031321;flex:1}
+.btn:disabled{opacity:.55;cursor:wait}
+.mic{min-width:44px}
+.status-line{font-size:10px;color:var(--muted);padding:2px 3px;min-height:16px}
+.modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.module{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#101e33,#0a1425);padding:16px;min-height:112px;text-align:left;color:var(--text);transition:.2s}
+.module:hover{transform:translateY(-2px);border-color:#36b9e477;background:#122844}
+.module-icon{font-size:20px;margin-bottom:10px}.module-name{font-size:12px;font-weight:800}.module-desc{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap}
+.quick{border:1px solid #2b5273;background:#0c1d31;color:#a9dff4;border-radius:99px;padding:8px 12px;font-size:10px}
+.quick:hover{border-color:var(--cyan);color:white}
+.history{display:grid;gap:10px}
+.history-card{background:#0a1628;border:1px solid var(--line);border-radius:14px;padding:13px}
+.history-top{display:flex;justify-content:space-between;gap:8px;color:var(--cyan);font-size:10px;margin-bottom:7px}
+.history-text{font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{background:transparent;border:1px solid var(--line);border-radius:7px;color:#a8c8df;padding:5px 8px;font-size:10px}
+.footer{text-align:center;color:#5e7895;font-size:10px;padding:4px}
+@media(max-width:980px){.app{grid-template-columns:205px minmax(0,1fr);padding:14px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.core-panel{min-height:330px}.core{width:190px;height:190px}.orbit{width:220px}.orbit.two{width:210px}}
+@media(max-width:680px){.app{display:flex;flex-direction:column;padding:10px;gap:12px}.sidebar{padding:12px;border-radius:17px;gap:12px}.brand{padding:2px 4px 10px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.nav .ico{font-size:14px}.topbar{padding:13px 15px}.welcome{font-size:15px}.panel{padding:16px;border-radius:18px}.core-panel{min-height:300px}.core{width:175px;height:175px;margin:18px auto}.core-glow{width:105px;height:105px}.orbit{width:205px;height:75px}.orbit.two{width:195px}.modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module{min-height:104px;padding:12px}.chat-window{min-height:160px;max-height:260px}.status-pill{font-size:10px;padding:7px 10px}}
 </style>
 </head>
 <body>
-<div class="header">
-<div>
-<div class="brand">TRAMACOR • JARVIS</div>
-<div class="sub">TramaTándem · Consola Operativa</div>
-</div>
-<div class="badge">ONLINE</div>
-</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div><div class="brand-name">TRAMACOR</div><div class="brand-sub">JARVIS COMMAND</div></div>
+    </div>
+    <div>
+      <div class="nav-label">CENTRO DE CONTROL</div>
+      <nav class="nav">
+        <button class="active" data-section="Inicio"><span class="ico">◈</span>Inicio</button>
+        <button data-section="Memoria"><span class="ico">▤</span>Memoria</button>
+        <button data-section="Tareas"><span class="ico">✓</span>Tareas</button>
+        <button data-section="Calendario"><span class="ico">▦</span>Calendario</button>
+        <button data-section="Investigación"><span class="ico">⌕</span>Investigación</button>
+        <button data-section="Redes sociales"><span class="ico">◎</span>Redes sociales</button>
+        <button data-section="Prospectos"><span class="ico">♙</span>Prospectos</button>
+        <button data-section="Archivos y correo"><span class="ico">▣</span>Archivos y correo</button>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">SISTEMA CENTRAL<br>Interfaz conectada al núcleo TRAMACOR mediante Railway · n8n</div>
+  </aside>
 
-<div class="chips">
-<button class="chip" onclick="setQuick('Diagnostica fugas de dinero y dame mensaje directo para: ')">🎯 Diagnóstico Express</button>
-<button class="chip" onclick="setQuick('Prepara mensaje de seguimiento y cierre sin presión para: ')">📲 Seguimiento / Cobro</button>
-<button class="chip" onclick="setQuick('Crea un guion viral corto (gancho 3s + valor + CTA) sobre: ')">🎬 Guion Viral</button>
-<button class="chip" onclick="setQuick('Arma propuesta de demo marca blanca en 3 puntos para aliado/agencia: ')">🤝 Demo Aliado</button>
-</div>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">SISTEMA DE ASISTENCIA MULTIFUNCIONAL</div><div class="welcome">Centro de mando</div></div>
+      <div class="status-pill"><span class="dot"></span><span id="connectionLabel">CONSOLA LISTA</span></div>
+    </header>
 
-<div class="composer">
-<textarea id="promptInput" placeholder="Escribe una orden o toca un botón rápido... Ej: Analiza una clínica dental sin seguimiento de WhatsApp."></textarea>
-<div class="actions">
-<button class="primary" id="sendBtn" onclick="sendOrder()">Enviar a TRAMACOR</button>
-<button class="secondary" onclick="startVoice()">🎤 Voz</button>
-<button class="secondary" onclick="queueNight()">🌙 Dejar listo</button>
-</div>
-<div class="status" id="statusText">Listo para ejecutar.</div>
-</div>
+    <section class="hero">
+      <div class="panel core-panel">
+        <div class="core-caption">NÚCLEO DE INTELIGENCIA</div>
+        <div class="core">
+          <div class="ring"></div><div class="orbit"></div><div class="orbit two"></div>
+          <div class="core-glow"></div><div class="core-state" id="coreState">STANDBY</div>
+        </div>
+        <div class="core-footer"><div class="core-title">TRAMACOR</div><div class="core-sub">Asistente personal · empresarial · multifuncional</div></div>
+      </div>
 
-<div class="cards" id="cardsContainer"></div>
+      <div class="panel assistant-panel">
+        <div class="section-head"><div class="section-title">Conexión directa</div><div class="section-note">NÚCLEO IA</div></div>
+        <div class="chat-window" id="chatWindow">
+          <div class="message system">Sistemas en espera. Estoy listo para recibir tus instrucciones.</div>
+        </div>
+        <div class="composer">
+          <textarea id="promptInput" placeholder="Escribe una instrucción para TRAMACOR..."></textarea>
+          <div class="composer-actions">
+            <button class="btn primary" id="sendBtn" type="button">Enviar instrucción ↗</button>
+            <button class="btn mic" id="voiceBtn" type="button" title="Dictar por voz">🎙 Voz</button>
+            <button class="btn" id="clearBtn" type="button">Limpiar</button>
+          </div>
+        </div>
+        <div class="status-line" id="statusText">Consola preparada. La conexión se inicia al enviar una instrucción.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head" style="margin:2px 2px 12px"><div class="section-title">Módulos de TRAMACOR</div><div class="section-note">ACCESO RÁPIDO</div></div>
+      <div class="modules">
+        <button class="module" data-prompt="Consulta mi memoria y resume la información importante que tienes guardada."><div class="module-icon">◈</div><div class="module-name">Memoria inteligente</div><div class="module-desc">Consultar recuerdos y contexto</div></button>
+        <button class="module" data-prompt="Consulta mis tareas pendientes y resume prioridades."><div class="module-icon">✓</div><div class="module-name">Tareas y seguimiento</div><div class="module-desc">Organización y prioridades</div></button>
+        <button class="module" data-prompt="Consulta mis próximos eventos de Google Calendar."><div class="module-icon">▦</div><div class="module-name">Agenda y calendario</div><div class="module-desc">Eventos y planificación</div></button>
+        <button class="module" data-prompt="Investiga en la web las novedades más importantes de inteligencia artificial y automatización."><div class="module-icon">⌕</div><div class="module-name">Investigación web</div><div class="module-desc">Fuentes, análisis y novedades</div></button>
+        <button class="module" data-prompt="Prepara una estrategia de contenido para las redes sociales de TramaTándem. No publiques nada sin mi autorización."><div class="module-icon">◎</div><div class="module-name">Redes sociales</div><div class="module-desc">Contenido, campañas y análisis</div></button>
+        <button class="module" data-prompt="Consulta los prospectos registrados y resume su estado."><div class="module-icon">♙</div><div class="module-name">Prospectos</div><div class="module-desc">Captación y seguimiento comercial</div></button>
+        <button class="module" data-prompt="Ayúdame a organizar y localizar información de mis archivos de Google Drive."><div class="module-icon">▣</div><div class="module-name">Archivos y documentos</div><div class="module-desc">Drive y documentos</div></button>
+        <button class="module" data-prompt="Consulta los últimos correos recibidos y resume los más importantes. No envíes correos."><div class="module-icon">✉</div><div class="module-name">Correo y comunicaciones</div><div class="module-desc">Lectura y preparación de mensajes</div></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div class="section-title">Comandos rápidos</div><div class="section-note">PREPARAR INSTRUCCIÓN</div></div>
+      <div class="quick-row" style="margin-top:12px">
+        <button class="quick" data-prompt="Haz un diagnóstico de oportunidades para TramaTándem.">Diagnóstico de oportunidades</button>
+        <button class="quick" data-prompt="Crea un guion breve para un video promocional de TramaTándem.">Guion para video</button>
+        <button class="quick" data-prompt="Prepara un mensaje profesional de seguimiento para un prospecto.">Seguimiento comercial</button>
+        <button class="quick" data-prompt="Busca noticias recientes de Estados Unidos sobre inteligencia artificial.">Noticias de EE. UU.</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div class="section-title">Actividad reciente</div><div class="section-note">GUARDADO EN ESTE DISPOSITIVO</div></div>
+      <div class="history" id="historyContainer" style="margin-top:12px"></div>
+    </section>
+    <div class="footer">TRAMACOR JARVIS · Interfaz de control · Las acciones sensibles requieren autorización</div>
+  </main>
+</div>
 
 <script>
-  const WEBHOOK_URL = "https://main-production-c106.up.railway.app/webhook/tramacor-chat";
-  const STORAGE_KEY = "tramacor_cards_v1";
+const WEBHOOK_URL = "https://main-production-c106.up.railway.app/webhook/tramacor-chat";
+const STORAGE_KEY = "tramacor_cards_v1";
 const SESSION_KEY = "tramacor_session_id_v1";
 
-function getSessionId() {
+function getSessionId(){
   let sessionId = localStorage.getItem(SESSION_KEY);
-
-  if (!sessionId) {
-    sessionId = crypto.randomUUID();
-    localStorage.setItem(SESSION_KEY, sessionId);
-  }
-
+  if(!sessionId){ sessionId = crypto.randomUUID(); localStorage.setItem(SESSION_KEY,sessionId); }
   return sessionId;
 }
-  function setStatus(msg) {
-    const el = document.getElementById("statusText");
-    if (el) el.textContent = msg;
+function setStatus(message){ document.getElementById("statusText").textContent = message; }
+function setCoreState(state){
+  document.getElementById("coreState").textContent = state;
+  document.getElementById("connectionLabel").textContent = state === "PROCESANDO" ? "PROCESANDO" : state === "CONECTADO" ? "RESPUESTA RECIBIDA" : "CONSOLA LISTA";
+}
+function addMessage(text,kind){
+  const windowEl = document.getElementById("chatWindow");
+  const div = document.createElement("div");
+  div.className = "message " + kind;
+  div.textContent = text;
+  windowEl.appendChild(div);
+  windowEl.scrollTop = windowEl.scrollHeight;
+}
+function setQuick(text){
+  const input = document.getElementById("promptInput");
+  input.value = text;
+  input.focus();
+}
+function loadHistory(){
+  const container = document.getElementById("historyContainer");
+  let saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }catch(e){ saved = []; }
+  container.innerHTML = "";
+  if(!saved.length){
+    const empty = document.createElement("div");
+    empty.className = "history-card";
+    empty.textContent = "Todavía no hay respuestas guardadas en este dispositivo.";
+    container.appendChild(empty);
+    return;
   }
-
-  function setQuick(text) {
-    const input = document.getElementById("promptInput");
-    if (input) {
-      input.value = text;
-      input.focus();
-    }
-  }
-
-  function loadCards() {
-    const container = document.getElementById("cardsContainer");
-    if (!container) return;
-    let saved = [];
-    try {
-      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    } catch (e) {
-      saved = [];
-    }
-    container.innerHTML = "";
-    saved.forEach((item, idx) => {
-      const div = document.createElement("div");
-      div.className = "card";
-
-      const top = document.createElement("div");
-      top.className = "card-top";
-
-      const spanTime = document.createElement("span");
-      spanTime.textContent = (item.tag ? item.tag + " · " : "") + (item.time || "");
-
-      const copyBtn = document.createElement("button");
-      copyBtn.className = "copy-btn";
-      copyBtn.type = "button";
-      copyBtn.textContent = "Copiar";
-      copyBtn.onclick = () => copyCard(idx);
-
-      top.appendChild(spanTime);
-      top.appendChild(copyBtn);
-
-      const body = document.createElement("div");
-      body.className = "card-body";
-      body.textContent = item.text || "";
-
-      div.appendChild(top);
-      div.appendChild(body);
-      container.appendChild(div);
+  saved.slice(0,8).forEach((item,index)=>{
+    const card = document.createElement("div"); card.className = "history-card";
+    const top = document.createElement("div"); top.className = "history-top";
+    const label = document.createElement("span"); label.textContent = (item.tag || "TRAMACOR") + " · " + (item.time || "");
+    const copy = document.createElement("button"); copy.className = "copy"; copy.textContent = "Copiar";
+    copy.addEventListener("click",()=>navigator.clipboard.writeText(item.text || "").then(()=>setStatus("Respuesta copiada.")).catch(()=>setStatus("No se pudo copiar.")));
+    top.append(label,copy);
+    const body = document.createElement("div"); body.className = "history-text"; body.textContent = item.text || "";
+    card.append(top,body); container.appendChild(card);
+  });
+}
+function saveHistory(text){
+  let saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }catch(e){ saved = []; }
+  saved.unshift({tag:"TRAMACOR",text,time:new Date().toLocaleString("es-VE",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})});
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(saved.slice(0,30)));
+  loadHistory();
+}
+async function sendOrder(){
+  const input = document.getElementById("promptInput");
+  const btn = document.getElementById("sendBtn");
+  const prompt = input.value.trim();
+  if(!prompt){ setStatus("Escribe una instrucción antes de enviar."); input.focus(); return; }
+  addMessage(prompt,"user");
+  btn.disabled = true; setCoreState("PROCESANDO"); setStatus("Enviando instrucción al núcleo TRAMACOR...");
+  try{
+    const response = await fetch(WEBHOOK_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chatInput:prompt,message:prompt,session_id:getSessionId(),source:"tramacor-pwa"})
     });
-  }
-
-  function saveCard(tag, text) {
-    let saved = [];
-    try {
-      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    } catch (e) {
-      saved = [];
-    }
-    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    saved.unshift({ tag, text, time: now });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 30)));
-    loadCards();
-  }
-
-  function copyCard(idx) {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (!saved[idx]) return;
-      navigator.clipboard.writeText(saved[idx].text || "");
-      setStatus("Respuesta copiada.");
-    } catch (e) {
-      setStatus("No se pudo copiar.");
-    }
-  }
-
-  async function sendOrder() {
-    const input = document.getElementById("promptInput");
-    const btn = document.getElementById("sendBtn");
-    const prompt = input ? input.value.trim() : "";
-
-    if (!prompt) {
-      setStatus("Escribe una orden antes de enviar.");
-      return;
-    }
-
-    if (btn) btn.disabled = true;
-    setStatus("Enviando a TRAMACOR...");
-
-    try {
-      const res = await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-  chatInput: prompt,
-  message: prompt,
-  session_id: getSessionId(),
-  source: "tramacor-pwa"
-})
-});
-
-      const rawText = await res.text();
-      if (!res.ok) {
-        throw new Error("HTTP " + res.status + ": " + rawText.slice(0, 120));
-      }
-
-      let replyText = rawText;
-      try {
-        const data = JSON.parse(rawText);
-        replyText = data.reply || data.output || data.response || data.text || data.message || JSON.stringify(data, null, 2);
-      } catch (e) {
-        // Si n8n responde texto plano, se deja tal cual
-      }
-
-      saveCard("TRAMACOR", replyText);
-      setStatus("Respuesta recibida.");
-      if (input) input.value = "";
-    } catch (err) {
-      setStatus("Error: " + (err && err.message ? err.message : "No se pudo conectar con n8n."));
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  }
-
-  function queueNight() {
-    const input = document.getElementById("promptInput");
-    const prompt = input ? input.value.trim() : "";
-    if (!prompt) {
-      setStatus("Escribe algo para dejar listo.");
-      return;
-    }
-    saveCard("PENDIENTE", prompt);
-    if (input) input.value = "";
-    setStatus("Guardado en pendientes.");
-  }
-
-  function startVoice() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      setStatus("Voz no compatible en este navegador.");
-      return;
-    }
-    const rec = new SpeechRec();
-    rec.lang = "es-ES";
-    setStatus("Escuchando...");
-    rec.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      setQuick(transcript);
-      setStatus("Dictado listo.");
-    };
-    rec.onerror = () => {
-      setStatus("Error al capturar voz.");
-    };
-    rec.start();
-  }
-
-  loadCards();
+    const rawText = await response.text();
+    if(!response.ok) throw new Error("HTTP " + response.status + ": " + rawText.slice(0,160));
+    let replyText = rawText;
+    try{
+      const data = JSON.parse(rawText);
+      replyText = data.reply || data.output || data.response || data.text || data.message || JSON.stringify(data,null,2);
+    }catch(e){}
+    addMessage(replyText,"system"); saveHistory(replyText);
+    setCoreState("CONECTADO"); setStatus("Respuesta recibida desde TRAMACOR.");
+    input.value = "";
+  }catch(error){
+    addMessage("No se pudo conectar: " + (error.message || "Error desconocido"),"system");
+    setCoreState("ERROR"); setStatus("Error de conexión. Verifica Railway y el webhook.");
+  }finally{ btn.disabled = false; }
+}
+function startVoice(){
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRec){ setStatus("El dictado por voz no está disponible en este navegador."); return; }
+  const recognition = new SpeechRec();
+  recognition.lang = "es-VE"; recognition.interimResults = false;
+  setStatus("Escuchando... habla ahora.");
+  recognition.onresult = event => { setQuick(event.results[0][0].transcript); setStatus("Dictado listo. Puedes enviar la instrucción."); };
+  recognition.onerror = () => setStatus("No se pudo capturar la voz. Revisa el permiso del micrófono.");
+  recognition.onend = () => { if(document.getElementById("coreState").textContent === "ESCUCHANDO") setCoreState("STANDBY"); };
+  setCoreState("ESCUCHANDO");
+  recognition.start();
+}
+document.getElementById("sendBtn").addEventListener("click",sendOrder);
+document.getElementById("voiceBtn").addEventListener("click",startVoice);
+document.getElementById("clearBtn").addEventListener("click",()=>{document.getElementById("promptInput").value="";setStatus("Campo de instrucción limpiado.");});
+document.getElementById("promptInput").addEventListener("keydown",event=>{if(event.key==="Enter" && !event.shiftKey){event.preventDefault();sendOrder();}});
+document.querySelectorAll("[data-prompt]").forEach(button=>button.addEventListener("click",()=>setQuick(button.dataset.prompt)));
+document.querySelectorAll(".nav button").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  if(button.dataset.section !== "Inicio") setQuick("Abre el módulo " + button.dataset.section + " y ayúdame con esta solicitud: ");
+}));
+loadHistory();
+getSessionId();
 </script>
+</body>
+</html>
