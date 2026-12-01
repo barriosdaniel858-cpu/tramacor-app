@@ -302,7 +302,7 @@ document.getElementById("clearBtn").addEventListener("click",()=>{document.getEl
   if(!mensajes.length) return;
   const texto = mensajes[mensajes.length - 1].textContent;
   window.speechSynthesis.cancel();
-  const voz = new SpeechSynthesisUtterance(texto);
+  const voz = new SpeechSynthesisUtterance(cleanForSpeech(texto));
   voz.lang = "es-VE";
   voz.rate = 1;
   window.speechSynthesis.speak(voz);
