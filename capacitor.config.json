@@ -1,1 +1,8 @@
-
+{
+  "appId": "com.tramatandem.tramacor",
+  "appName": "TRAMACOR JARVIS",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
