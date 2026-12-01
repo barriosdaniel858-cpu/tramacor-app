@@ -248,7 +248,16 @@ async function sendOrder(){
       const data = JSON.parse(rawText);
       replyText = data.reply || data.output || data.response || data.text || data.message || JSON.stringify(data,null,2);
     }catch(e){}
-    addMessage(replyText,"system"); saveHistory(replyText);
+    addMessage(replyText,"system");
+saveHistory(replyText);
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.cancel();
+  const voz = new SpeechSynthesisUtterance(replyText);
+  voz.lang = "es-VE";
+  voz.rate = 1;
+  window.speechSynthesis.speak(voz);
+}
     setCoreState("CONECTADO"); setStatus("Respuesta recibida desde TRAMACOR.");
     input.value = "";
   }catch(error){
