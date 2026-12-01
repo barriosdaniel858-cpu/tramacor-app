@@ -182,6 +182,22 @@ function getSessionId(){
   return sessionId;
 }
 function setStatus(message){ document.getElementById("statusText").textContent = message; }
+  function cleanForSpeech(text){
+  return String(text || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*\d+[.)]\s+/gm, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[#*_~|]/g, " ")
+    .replace(/[-–—]+/g, ", ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 function setCoreState(state){
   document.getElementById("coreState").textContent = state;
   document.getElementById("connectionLabel").textContent = state === "PROCESANDO" ? "PROCESANDO" : state === "CONECTADO" ? "RESPUESTA RECIBIDA" : "CONSOLA LISTA";
